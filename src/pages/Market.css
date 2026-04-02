@@ -1,0 +1,55 @@
+.market-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-wrapper {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.search-wrapper .search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.tab-btn {
+  padding: 0.75rem 0;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 3px solid transparent;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.tab-btn.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.tab-btn:hover {
+  color: var(--primary-color);
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.border-t {
+  border-top: 1px solid var(--border-color);
+}
+
+.pt-4 {
+  padding-top: 1rem;
+}
+
+.mock-map-view {
+  min-height: 250px;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border: 1px dashed var(--border-color);
+}
