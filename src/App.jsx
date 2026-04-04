@@ -8,6 +8,8 @@ import ChatAI from './pages/ChatAI';
 import Scanner from './pages/Scanner';
 import ExpertQnA from './pages/ExpertQnA';
 import PremiumConsultation from './pages/PremiumConsultation';
+import Profile from './pages/Profile';
+import Notifications from './pages/Notifications';
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
           <Route path="scanner" element={<Scanner />} />
           <Route path="expert" element={<ExpertQnA />} />
           <Route path="premium" element={<PremiumConsultation />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="notifications" element={<Notifications />} />
         </Route>
       </Routes>
     </BrowserRouter>

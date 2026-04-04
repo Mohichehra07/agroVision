@@ -23,20 +23,36 @@ const ExpertQnA = () => {
      }
    ]);
    const [input, setInput] = useState("");
+   const [userVotes, setUserVotes] = useState({});
 
-   const handleLike = (id) => {
-       setQuestions(questions.map(q => q.id === id ? {...q, likes: q.likes + 1} : q));
-   };
-
-   const handleDislike = (id) => {
-       setQuestions(questions.map(q => q.id === id ? {...q, dislikes: (q.dislikes || 0) + 1} : q));
+   const handleVote = (id, type) => {
+       const currentVote = userVotes[id];
+       
+       if (currentVote === type) {
+          // Undo vote
+          setUserVotes({...userVotes, [id]: null});
+          setQuestions(questions.map(q => q.id === id ? { ...q, [type + 's']: q[type + 's'] - 1 } : q));
+       } else {
+          // Switch or new vote
+          setUserVotes({...userVotes, [id]: type});
+          setQuestions(questions.map(q => {
+             if (q.id === id) {
+                const newQ = { ...q, [type + 's']: q[type + 's'] + 1 };
+                if (currentVote) {
+                   newQ[currentVote + 's'] = newQ[currentVote + 's'] - 1;
+                }
+                return newQ;
+             }
+             return q;
+          }));
+       }
    };
 
    const submitQuestion = () => {
       if (!input.trim()) return;
       const newQ = {
          id: Date.now(),
-         user: "Fermer Ahmedov",
+         user: "Siz (Fermer)",
          question: input,
          expert: "Kutilmoqda...",
          answer: "Ekspertlarimiz yaqin orada savolingizga javob berishadi.",
@@ -50,7 +66,7 @@ const ExpertQnA = () => {
    return (
      <div className="flex flex-col h-full animate-fade-in relative">
          <div className="flex justify-between items-center mb-4">
-            <h1 className="text-2xl font-bold">Expert Q&A</h1>
+            <h1 className="text-2xl font-bold">Ekspertlar bilan Q&A</h1>
          </div>
          
          <div className="glass-panel p-4 mb-4">
@@ -83,12 +99,28 @@ const ExpertQnA = () => {
                     </div>
                   </div>
                   
-                  <div className="flex justify-end gap-6 mt-4 text-muted text-sm" style={{borderColor: 'var(--border-color)', borderTop: '1px solid var(--border-color)', paddingTop: '1rem'}}>
-                     <button className="flex items-center gap-2 transition" style={{background: 'none', border:'none', cursor:'pointer', color: 'var(--text-primary)'}} onClick={() => handleLike(q.id)}>
-                        <ThumbsUp size={18} /> <span className="font-bold">{q.likes}</span>
+                  <div className="flex justify-end gap-3 mt-4 text-muted text-sm" style={{borderColor: 'var(--border-color)', borderTop: '1px solid var(--border-color)', paddingTop: '1rem'}}>
+                     <button 
+                         className="flex items-center gap-2 transition p-2 rounded-md" 
+                         style={{
+                             background: userVotes[q.id] === 'like' ? 'rgba(16, 185, 129, 0.15)' : 'none', 
+                             color: userVotes[q.id] === 'like' ? 'var(--primary-color)' : 'var(--text-primary)',
+                             border: 'none', cursor: 'pointer'
+                         }} 
+                         onClick={() => handleVote(q.id, 'like')}>
+                        <ThumbsUp size={18} fill={userVotes[q.id] === 'like' ? 'currentColor' : 'none'} /> 
+                        <span className="font-bold">{q.likes}</span>
                      </button>
-                     <button className="flex items-center gap-2 transition" style={{background: 'none', border:'none', cursor:'pointer', color: '#ef4444'}} onClick={() => handleDislike(q.id)}>
-                        <ThumbsDown size={18} /> <span className="font-bold">{q.dislikes}</span>
+                     <button 
+                         className="flex items-center gap-2 transition p-2 rounded-md" 
+                         style={{
+                             background: userVotes[q.id] === 'dislike' ? 'rgba(239, 68, 68, 0.15)' : 'none', 
+                             color: userVotes[q.id] === 'dislike' ? '#ef4444' : '#ef4444',
+                             border: 'none', cursor: 'pointer'
+                         }} 
+                         onClick={() => handleVote(q.id, 'dislike')}>
+                        <ThumbsDown size={18} fill={userVotes[q.id] === 'dislike' ? 'currentColor' : 'none'} /> 
+                        <span className="font-bold">{q.dislikes}</span>
                      </button>
                   </div>
                </div>

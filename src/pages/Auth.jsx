@@ -9,7 +9,9 @@ const Auth = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate('/');
+    localStorage.setItem('isAuthenticated', 'true');
+    localStorage.setItem('user', JSON.stringify({ name: isLogin ? 'Fermer Ahmedov' : 'Yangi Foydalanuvchi', phone: '+998 90 123 45 67' }));
+    navigate('/profile');
   };
 
   return (
