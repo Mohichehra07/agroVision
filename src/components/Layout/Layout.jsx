@@ -8,11 +8,13 @@ const Layout = () => {
   return (
     <div className="layout-container">
       <Header />
-      <Sidebar />
-      <div className="main-content">
-        <main className="page-content animate-fade-in">
-          <Outlet />
-        </main>
+      <div className="content-wrapper">
+        <Sidebar />
+        <div className="main-content">
+          <main className="page-content animate-fade-in">
+            <Outlet />
+          </main>
+        </div>
       </div>
     </div>
   );

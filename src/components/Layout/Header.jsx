@@ -44,7 +44,7 @@ const Header = () => {
         </div>
         
         {/* Mobile only icon */}
-        <div className="md:hidden flex items-center mr-1" style={{display: 'flex', '@media (min-width: 768px)': {display: 'none'}}}>
+        <div className="md:hidden flex items-center mr-1 desktop-hidden">
              {!isOnline && <WifiOff className="text-error" style={{color: '#ef4444'}} size={20} />}
         </div>
 
